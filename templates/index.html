@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Aplikasi Ekstrakurikuler Sekolah</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            color: #333;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0d47a1, #1976d2);
+            color: white;
+            padding: 35px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 40px auto;
+        }
+
+        .feature-wrapper {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 50px;
+        }
+
+        .feature-box {
+            background: #ffffff;
+            flex: 1;
+            min-width: 260px;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            transition: transform 0.2s ease;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+            color: #1976d2;
+        }
+
+        .feature-box h3 {
+            margin-bottom: 10px;
+            color: #0d47a1;
+        }
+
+        .feature-box p {
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .feature-box ul {
+            padding-left: 18px;
+            font-size: 14px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            color: #0d47a1;
+            margin-bottom: 20px;
+            border-left: 6px solid #1976d2;
+            padding-left: 12px;
+        }
+
+        .ekskul-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            width: calc(33.333% - 20px);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            text-align: center;
+        }
+
+        .card img {
+            width: 90px;
+            height: 90px;
+            object-fit: contain;
+            margin-bottom: 10px;
+        }
+
+        .card h4 {
+            margin-bottom: 5px;
+            color: #0d47a1;
+        }
+
+        .card p {
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 8px 16px;
+            background: #1976d2;
+            color: white;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .btn:hover {
+            background: #0d47a1;
+        }
+
+        .footer {
+            background: #0d47a1;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 900px) {
+            .card {
+                width: calc(50% - 20px);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .feature-wrapper {
+                flex-direction: column;
+            }
+
+            .card {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <form  method="post">
+    <div class="header">
+        <h1>Sistem Informasi Ekstrakurikuler</h1>
+        <p>Pendaftaran, Kehadiran, dan Penilaian Ekskul Sekolah</p>
+    </div>
+
+    <div class="container">
+        <div class="feature-wrapper">
+            <div class="feature-box">
+                <div class="feature-icon">📝</div>
+                <h3>Pendaftaran Ekskul</h3>
+                <p>Siswa dapat mendaftar kegiatan ekstrakurikuler secara online.</p>
+                <ul>
+                    <li>Pilih ekskul</li>
+                    <li>Data tersimpan otomatis</li>
+                    <li>Mengurangi pendaftaran manual</li>
+                </ul>
+            </div>
+
+            <div class="feature-box">
+                <div class="feature-icon">📅</div>
+                <h3>Kehadiran</h3>
+                <p>Pembina mencatat kehadiran siswa setiap pertemuan.</p>
+                <ul>
+                    <li>Hadir / Tidak Hadir</li>
+                    <li>Riwayat kehadiran</li>
+                    <li>Data akurat dan rapi</li>
+                </ul>
+            </div>
+
+            <div class="feature-box">
+                <div class="feature-icon">📊</div>
+                <h3>Penilaian</h3>
+                <p>Penilaian ekskul dilakukan secara digital oleh pembina.</p>
+                <ul>
+                    <li>Input nilai ekskul</li>
+                    <li>Keterangan dan catatan</li>
+                    <li>Mudah diakses siswa</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section-title">Daftar Ekstrakurikuler</div>
+
+        <div class="ekskul-list">
+            <div class="card">
+                <img src="https://via.placeholder.com/90?text=Pramuka" alt="Pramuka">
+                <h4>Pramuka</h4>
+                <p>Melatih disiplin dan kepemimpinan</p>
+                <a href="#" class="btn">Daftar</a>
+            </div>
+
+            <div class="card">
+                <img src="https://via.placeholder.com/90?text=Futsal" alt="Futsal">
+                <h4>Futsal</h4>
+                <p>Mengembangkan sportivitas dan tim</p>
+                <a href="#" class="btn">Daftar</a>
+            </div>
+
+            <div class="card">
+                <img src="https://via.placeholder.com/90?text=Paskibra" alt="Paskibra">
+                <h4>Paskibra</h4>
+                <p>Baris-berbaris dan nasionalisme</p>
+                <a href="#" class="btn">Daftar</a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        © 2026 Aplikasi Ekskul Sekolah <br>
+        Dibuat oleh Muhammad Alif Firdaus – RPL
+    </div>
+    </form>
+
+</body>
+</html>

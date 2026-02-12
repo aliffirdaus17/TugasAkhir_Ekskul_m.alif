@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Siswa - SMK Negeri 2 Cimahi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy-blue: #003366;
+            --bright-blue: #007bff;
+            --light-gray: #f4f7fa;
+            --text-main: #2c3e50;
+            --white: #ffffff;
+            --danger: #e74c3c;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light-gray);
+            color: var(--text-main);
+            padding-top: 80px;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background-color: var(--navy-blue);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+            color: var(--white);
+            z-index: 1000;
+            border-bottom: 4px solid var(--bright-blue);
+        }
+
+        .profile-side {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: white;
+            flex: 1;
+        }
+
+        .profile-circle {
+            width: 40px;
+            height: 40px;
+            background-color: var(--bright-blue);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            border: 2px solid white;
+        }
+
+        .school-identity {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            flex: 2;
+        }
+
+        .school-logo {
+            height: 50px;
+            width: auto;
+        }
+
+        .school-identity h1 {
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        .logout-side {
+            display: flex;
+            justify-content: flex-end;
+            flex: 1;
+        }
+
+        .btn-logout {
+            background-color: var(--danger);
+            color: white;
+            padding: 8px 18px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .btn-logout:hover {
+            background-color: #c0392b;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .welcome-message {
+            background: var(--white);
+            padding: 20px 25px;
+            border-radius: 10px;
+            border-left: 6px solid var(--bright-blue);
+            margin-bottom: 35px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .section-title {
+            margin-bottom: 25px;
+            color: var(--navy-blue);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .ekskul-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            border: 1px solid #eee;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: var(--bright-blue);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .card-body h3 {
+            color: var(--navy-blue);
+            margin-bottom: 10px;
+        }
+
+        .btn-join {
+            display: block;
+            width: 100%;
+            background-color: var(--bright-blue);
+            color: white;
+            text-align: center;
+            padding: 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 15px;
+            transition: 0.3s;
+        }
+
+        .btn-join:hover {
+            background-color: var(--navy-blue);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .school-identity h1 {
+                display: none;
+            }
+            .navbar {
+                padding: 0 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="/profil" class="profile-side">
+            <div class="profile-circle">A</div>
+            <span class="profile-name">{{ session['nama_alif'] }}</span>
+        </a>
+
+        <div class="school-identity">
+            <img src="https://smkn2cmi.sch.id/wp-content/uploads/2024/06/smkn2cmi24-min.png" alt="Logo SMKN 2 Cimahi" class="school-logo">
+            <h1>SMK NEGERI 2 CIMAHI</h1>
+        </div>
+
+        <div class="logout-side">
+            <a href="/logout" class="btn-logout">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="welcome-message">
+            👋 Selamat Datang, {{ session['nama_alif'] }} | <span style="color: var(--bright-blue);">Siswa</span>
+        </div>
+
+        <h2 class="section-title">Daftar Ekstrakurikuler</h2>
+        <div class="ekskul-grid">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?q=80&w=800" class="card-img">
+                <div class="card-body">
+                    <h3>Bola Basket</h3>
+                    <p>Wadah pengembangan bakat dan fisik melalui olahraga basket.</p>
+                    <a href="/ekskul/daftar/basket" class="btn-join">Daftar Sekarang</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?q=80&w=800" class="card-img">
+                <div class="card-body">
+                    <h3>Seni Teater</h3>
+                    <p>Eksplorasi kreativitas akting dan pementasan panggung.</p>
+                    <a href="/ekskul/daftar/drama" class="btn-join">Daftar Sekarang</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?q=80&w=800" class="card-img">
+                <div class="card-body">
+                    <h3>Seni Musik</h3>
+                    <p>Kembangkan kemampuan instrumen dan harmoni vokal.</p>
+                    <a href="/ekskul/daftar/musik" class="btn-join">Daftar Sekarang</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://i.pinimg.com/474x/c2/f3/41/c2f3411d3ec978a713e3758ce806957e.jpg" class="card-img">
+                <div class="card-body">
+                    <h3>PMR</h3>
+                    <p>Bersatu untuk Kemanusiaan dan kesehatan lingkungan.</p>
+                    <a href="/ekskul/daftar/pmr" class="btn-join">Daftar Sekarang</a>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Informasi & Akademik</h2>
+        <div class="ekskul-grid">
+            <div class="card" style="border-top: 4px solid var(--navy-blue);">
+                <div class="card-body">
+                    <h3>Presensi Kehadiran</h3>
+                    <p>Cek riwayat absen kegiatan ekstrakurikuler Anda.</p>
+                    <a href="/kehadiran" class="btn-join" style="background: var(--navy-blue);">Buka Absensi</a>
+                </div>
+            </div>
+            <div class="card" style="border-top: 4px solid var(--navy-blue);">
+                <div class="card-body">
+                    <h3>Rekap Nilai</h3>
+                    <p>Lihat penilaian performa Anda selama mengikuti ekskul.</p>
+                    <a href="/nilai" class="btn-join" style="background: var(--navy-blue);">Buka Nilai</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        &copy; 2026 SMK Negeri 2 Cimahi. Dashboard Siswa Terintegrasi.
+    </div>
+
+</body>
+</html>
